@@ -7,7 +7,7 @@
 | **Integrante** | Saulo Rafael Pinto Borges |
 | **Curso** | Engenharia de Software — UniEVANGÉLICA |
 | **Disciplina** | Desenvolvimento de APIs Back-End |
-| **Repositório GitHub** | _[cole aqui o link do repositório]_ |
+| **Repositório GitHub** | https://github.com/SauloRafael-dev/Projeto-final-API-Distribuidora |
 
 ---
 
@@ -259,22 +259,12 @@ npm run test:cov   # unitários com relatório de cobertura
 ### Evidências dos testes realizados
 
 ![Testes unitários, build e testes e2e](docs/evidencias/testes.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes2.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes3.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes4.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes5.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes6.png)
+![Testes unitários, build e testes e2e](docs/evidencias/testes7.png)
+
+
 Também se encontra em docs/evidencias
-```text
-(saída do npm test)
-
-(saída do npm run test:e2e)
-```
-
-| Cenário | Requisição | Esperado | Obtido |
-| :--- | :--- | :--- | :--- |
-| Sem token | `GET /produtos/1/saldos` | 401 | |
-| Saldo inicial | `GET /produtos/1/saldos` | 200 (A=6, B=3) | |
-| Reserva | `POST /pedidos` (4 un. em A) | 201 | |
-| Disputa de estoque | `POST /pedidos` (4 un., sem parcial) | 409 | |
-| Atendimento parcial | `POST /pedidos` (`aceitaParcial: true`) | 201 (A+B) | |
-| Separação acima do reservado | `POST /pedidos/1/separacoes` | 422 | |
-| Remessa | `POST /remessas` | 201 | |
-| Reenvio idempotente | `POST /remessas` (mesma identificação) | 200 | |
-| Ajuste sem permissão | `POST /ajustes` (vendedor) | 403 | |
-| Validação | `POST /produtos` (sem `nome`) | 400 | |

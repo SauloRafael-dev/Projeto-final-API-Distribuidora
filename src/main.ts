@@ -21,16 +21,21 @@ async function bootstrap() {
 
   app.useGlobalFilters(new DominioExceptionFilter());
 
-  const config = new DocumentBuilder()
-    .setTitle('API Distribuidora com Dois Depósitos (Caso 04A)')
-    .setDescription(
-      'Projeto Final - Desenvolvimento de APIs Back-End. Controle de saldo físico, reservado e disponível, separações, remessas idempotentes e auditoria de movimentos.',
-    )
-    .setVersion('1.0.0')
-    .addBearerAuth()
-    .build();
+ const config = new DocumentBuilder()
+  .setTitle('API Distribuidora com Dois Depósitos (Caso 04A)')
+  .setDescription(
+  'Projeto Final - Desenvolvimento de APIs Back-End. Controle de saldo físico, reservado e disponível, separações, remessas idempotentes e auditoria de movimentos.',
+)
+  .setVersion('1.0.0')
+  .addBearerAuth()
+  .setLicense('MIT', 'https://opensource.org/licenses/MIT')
+  .addServer('http://localhost:3000', 'Servidor local')
+  .build();
 
-  const document = SwaggerModule.createDocument(app, config);
+  const document = SwaggerModule.createDocument(app, config, {
+    operationIdFactory: (controllerKey, methodKey) =>
+      `${controllerKey.replace('Controller', '')}_${methodKey}`,
+  });
   SwaggerModule.setup('docs', app, document);
 
   await app.listen(process.env.PORT ?? 3000);
