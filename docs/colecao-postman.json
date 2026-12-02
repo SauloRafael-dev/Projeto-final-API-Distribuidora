@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "API Distribuidora Dois Depósitos (Caso 04A)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CT1 - Consultar Saldos Produto 1 (RN1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-vendedor"
+          }
+        ],
+        "url": "http://localhost:3000/api/v1/produtos/1/saldos"
+      }
+    },
+    {
+      "name": "CT2 - Criar Pedido 4 unid Depósito A (RN2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-vendedor"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aceitaParcial\": false,\n  \"itens\": [\n    {\n      \"produtoId\": 1,\n      \"quantidade\": 4,\n      \"depositoId\": \"A\"\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3000/api/v1/pedidos"
+      }
+    },
+    {
+      "name": "CT3 - Disputa 4 unid com Atendimento Parcial (RN3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-vendedor2"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aceitaParcial\": true,\n  \"itens\": [\n    {\n      \"produtoId\": 1,\n      \"quantidade\": 4,\n      \"depositoId\": \"A\"\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3000/api/v1/pedidos"
+      }
+    },
+    {
+      "name": "CT4 - Registrar Separação no Depósito A (RN4)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-estoquista"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": 1,\n  \"depositoId\": \"A\",\n  \"quantidade\": 3\n}"
+        },
+        "url": "http://localhost:3000/api/v1/pedidos/1/separacoes"
+      }
+    },
+    {
+      "name": "CT5 - Cancelar Item Não Expedido (RN5)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-vendedor"
+          }
+        ],
+        "url": "http://localhost:3000/api/v1/pedidos/1/itens/1/cancelamento"
+      }
+    },
+    {
+      "name": "CT6 - Confirmar Remessa Expedição (RN6)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-expedicao"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identificacao\": \"REM-2026-01\",\n  \"pedidoId\": 1,\n  \"itens\": [\n    {\n      \"itemId\": 1,\n      \"depositoId\": \"A\",\n      \"quantidade\": 3\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3000/api/v1/remessas"
+      }
+    },
+    {
+      "name": "CT7 - Reenviar Mesma Remessa Idempotente (RN7)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-expedicao"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identificacao\": \"REM-2026-01\",\n  \"pedidoId\": 1,\n  \"itens\": [\n    {\n      \"itemId\": 1,\n      \"depositoId\": \"A\",\n      \"quantidade\": 3\n    }\n  ]\n}"
+        },
+        "url": "http://localhost:3000/api/v1/remessas"
+      }
+    },
+    {
+      "name": "CT8 - Registrar Ajuste de Inventário (RN8)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-supervisor"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"produtoId\": 2,\n  \"depositoId\": \"A\",\n  \"quantidade\": -1,\n  \"motivo\": \"Avaria f\\u00edsica\"\n}"
+        },
+        "url": "http://localhost:3000/api/v1/ajustes"
+      }
+    },
+    {
+      "name": "CT9 - Acesso Indevido Depósito B (RN9)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-estoquista"
+          }
+        ],
+        "url": "http://localhost:3000/api/v1/depositos/B/saldos"
+      }
+    },
+    {
+      "name": "CT10 - Consultar Histórico de Movimentos (RN10)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer token-supervisor"
+          }
+        ],
+        "url": "http://localhost:3000/api/v1/movimentos"
+      }
+    }
+  ]
+}
